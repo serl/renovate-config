@@ -31,10 +31,17 @@
       "matchDepTypes": ["devDependencies"]
     },
     {
-      "groupName": "dev dependencies",
-      "groupSlug": "dev-dependencies",
+      "groupName": "CI dependencies",
+      "groupSlug": "ci-dependencies",
       "separateMajorMinor": false,
       "matchManagers": ["github-actions", "pre-commit"]
+    },
+    {
+      "groupName": "Docker digests",
+      "groupSlug": "docker-digests",
+      "description": "Covers every image digest bump, both in Dockerfiles and in workflow service containers. Must stay after the CI dependencies rule, otherwise service container digests are grouped as CI instead.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"]
     },
     {
       "matchPackageNames": ["postgres"],
@@ -58,7 +65,8 @@
   "vulnerabilityAlerts": {
     "addLabels": ["security"]
   },
-  "prConcurrentLimit": 5,
+  "prHeader": "<!--\nBEGIN_COMMIT_OVERRIDE\n{{{prTitle}}}\nEND_COMMIT_OVERRIDE\n-->",
+  "prConcurrentLimit": 10,
   "rollbackPrs": true,
   "minimumReleaseAge": "7 days"
 }
