@@ -6,6 +6,7 @@
     ":rebaseStalePrs",
     ":maintainLockFilesMonthly",
     ":enablePreCommit",
+    ":semanticCommits",
     "schedule:monthly",
     ":label(renovate)"
   ],
